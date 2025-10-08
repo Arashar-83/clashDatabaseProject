@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: clashdb-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: clashdb
+      MYSQL_USER: clashuser
+      MYSQL_PASSWORD: clashpass
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./sql:/docker-entrypoint-initdb.d/sql:ro
+      - ./docker/init:/docker-entrypoint-initdb.d:ro
+      - clashdb-data:/var/lib/mysql
+
+volumes:
+  clashdb-data:

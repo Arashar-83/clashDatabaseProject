@@ -1,0 +1,2 @@
+-- 03_queries.sql (optional, not executed automatically to avoid long runs)
+-- You can manually run queries later from your client.
